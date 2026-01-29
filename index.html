@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Clue: Noir Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <header>
+            <h1>MINI CLUE</h1>
+            <div class="subtitle">The Mansion Mystery</div>
+        </header>
+
+        <div id="menu-screen" class="glass-panel fade-in">
+            <h2>Enter the Mansion</h2>
+            <input type="text" id="player-name-input" placeholder="Your Detective Name" maxlength="12">
+            <div class="menu-buttons">
+                <button id="btn-create-game" class="btn-primary">Create Case</button>
+                <div class="join-group">
+                    <input type="text" id="room-code-input" placeholder="CODE" maxlength="6">
+                    <button id="btn-join-game" class="btn-secondary">Join Case</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="lobby-screen" class="glass-panel hidden fade-in">
+            <h2>Room Code: <span id="lobby-room-code" class="highlight-text">...</span></h2>
+            <div id="lobby-players"></div>
+            
+            <div class="lobby-footer">
+                <p id="lobby-msg">Waiting for detectives...</p>
+                <div class="lobby-controls">
+                    <button id="btn-toggle-ready" class="btn-secondary">Mark Ready</button>
+                    <button id="btn-start-game" class="btn-primary hidden">Begin Investigation</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="hidden fade-in">
+            
+            <div id="top-bar" class="glass-panel">
+                <div id="turn-indicator">Initializing...</div>
+                <div id="moves-container">Moves: <span id="moves-left">0</span></div>
+            </div>
+
+            <div class="game-layout">
+                <div id="board-container">
+                    <div id="game-board">
+                        <div id="token-layer"></div> </div>
+                </div>
+
+                <div id="controls-sidebar">
+                    <div id="dice-area">
+                        <div id="dice-display">🎲</div>
+                        <button id="btn-roll" class="btn-primary">ROLL</button>
+                    </div>
+
+                    <div id="move-controls" class="d-pad hidden">
+                        <button class="pad-btn up" data-dir="up">▲</button>
+                        <button class="pad-btn left" data-dir="left">◀</button>
+                        <button class="pad-btn right" data-dir="right">▶</button>
+                        <button class="pad-btn down" data-dir="down">▼</button>
+                        <button id="btn-end-turn" class="btn-danger">End Turn</button>
+                    </div>
+
+                    <div id="room-actions" class="glass-panel hidden">
+                        <h3><span id="current-room-name">Room</span></h3>
+                        <div class="select-group">
+                            <select id="sel-suspect"></select>
+                            <select id="sel-weapon"></select>
+                        </div>
+                        <button id="btn-suggest" class="btn-warning">Suggest</button>
+                        <button id="btn-accuse" class="btn-danger">ACCUSE</button>
+                        <button id="btn-cancel-action" class="btn-text">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="hand-area">
+                <div id="my-cards-container"></div>
+            </div>
+
+            <div id="game-log" class="glass-panel"></div>
+        </div>
+    </div>
+
+    <div id="action-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel bounce-in">
+            <h3 id="modal-title">Action</h3>
+            <p id="modal-text">Details...</p>
+            <div id="modal-options"></div>
+        </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+</body>
+</html>
