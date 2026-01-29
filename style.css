@@ -5,7 +5,7 @@
     --accent-red: #e74c3c;
     --accent-blue: #3498db;
     --text-main: #ecf0f1;
-    --tile-size: 70px; /* Bigger tiles */
+    --tile-size: 70px;
 }
 
 body {
@@ -22,7 +22,6 @@ body {
 h1, h2, h3 { font-family: 'Cinzel', serif; margin: 0 0 10px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
 #app { width: 100%; max-width: 800px; padding: 20px; box-sizing: border-box; }
 
-/* UTILS */
 .hidden { display: none !important; }
 .glass-panel {
     background: var(--bg-panel);
@@ -34,7 +33,6 @@ h1, h2, h3 { font-family: 'Cinzel', serif; margin: 0 0 10px 0; text-shadow: 0 2p
     margin-bottom: 20px;
 }
 
-/* INPUTS & BUTTONS */
 input, select {
     background: rgba(255,255,255,0.1);
     border: 1px solid #555;
@@ -65,7 +63,6 @@ button:active { transform: translateY(2px); }
 .btn-danger { background: linear-gradient(135deg, #c0392b, #e74c3c); color: white; box-shadow: 0 4px 0 #781d15; }
 .btn-warning { background: linear-gradient(135deg, #f39c12, #f1c40f); color: #222; box-shadow: 0 4px 0 #b7760d; }
 
-/* BOARD */
 #board-container { display: flex; justify-content: center; margin: 20px 0; }
 #game-board {
     display: grid;
@@ -76,13 +73,13 @@ button:active { transform: translateY(2px); }
     padding: 4px;
     border-radius: 4px;
     box-shadow: 0 0 20px rgba(0,0,0,0.8);
-    position: relative; /* Context for tokens */
+    position: relative;
 }
 
 .tile {
     width: var(--tile-size);
     height: var(--tile-size);
-    background: #34495e; /* Hallway */
+    background: #34495e;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -93,7 +90,6 @@ button:active { transform: translateY(2px); }
     border-radius: 2px;
 }
 
-/* Room Styling */
 .tile[class*="room-"] { border: 2px solid rgba(255,255,255,0.2); text-shadow: 1px 1px 0 #000; }
 .tile.room-kitchen { background: radial-gradient(#f1c40f, #b7950b); color: #2c3e50; }
 .tile.room-ballroom { background: radial-gradient(#bdc3c7, #7f8c8d); color: #2c3e50; }
@@ -112,27 +108,22 @@ button:active { transform: translateY(2px); }
     border-radius: 50%;
     border: 3px solid white;
     box-shadow: 0 4px 6px rgba(0,0,0,0.5);
-    position: absolute; /* Moves freely over grid */
+    position: absolute;
     z-index: 10;
     transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
                 left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    /* Center in tile */
     margin-top: calc((var(--tile-size) - 30px) / 2); 
     margin-left: calc((var(--tile-size) - 30px) / 2);
 }
 .player-token.eliminated { filter: grayscale(100%); opacity: 0.5; }
 .player-token.active-turn { box-shadow: 0 0 15px var(--accent-gold); animation: pulse 1.5s infinite; }
 
-/* GAME LAYOUT */
 .game-layout { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-
-/* CONTROLS */
 #controls-sidebar { width: 200px; display: flex; flex-direction: column; gap: 10px; }
 #dice-area { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; text-align: center; }
 #dice-display { font-size: 3rem; margin-bottom: 5px; transition: transform 0.5s; }
 .shaking { animation: shake 0.5s; }
 
-/* D-PAD */
 .d-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; justify-items: center; }
 .pad-btn { width: 40px; height: 40px; padding: 0; font-size: 1.2rem; background: #34495e; box-shadow: 0 3px 0 #2c3e50; }
 .pad-btn.up { grid-column: 2; }
@@ -141,7 +132,6 @@ button:active { transform: translateY(2px); }
 .pad-btn.down { grid-column: 2; grid-row: 3; }
 #btn-end-turn { grid-column: 1 / span 3; grid-row: 4; width: 100%; margin-top: 5px; }
 
-/* HAND (CARDS) */
 #my-cards-container { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 .card-item {
     background: white;
@@ -159,7 +149,6 @@ button:active { transform: translateY(2px); }
 }
 .card-item:hover { transform: translateY(-10px) rotate(2deg); z-index: 5; }
 
-/* MODAL */
 .modal-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.7);
@@ -170,16 +159,14 @@ button:active { transform: translateY(2px); }
 .modal-content { width: 90%; max-width: 400px; text-align: center; border: 1px solid var(--accent-gold); }
 .card-choice-btn { margin: 5px 0; width: 100%; background: #2c3e50; border: 1px solid #7f8c8d; }
 
-/* ANIMATIONS */
 @keyframes pulse { 0% { box-shadow: 0 0 5px var(--accent-gold); } 50% { box-shadow: 0 0 20px var(--accent-gold); } 100% { box-shadow: 0 0 5px var(--accent-gold); } }
 @keyframes shake { 0% { transform: rotate(0deg); } 25% { transform: rotate(15deg); } 50% { transform: rotate(-15deg); } 75% { transform: rotate(5deg); } 100% { transform: rotate(0deg); } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .fade-in { animation: fadeIn 0.6s ease-out; }
 .bounce-in { animation: fadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
 
-/* MOBILE RESPONSIVE */
 @media (max-width: 600px) {
-    :root { --tile-size: 13vw; } /* Responsive tiles */
+    :root { --tile-size: 13vw; }
     .game-layout { flex-direction: column; align-items: center; }
     #controls-sidebar { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     #room-actions { grid-column: span 2; }
